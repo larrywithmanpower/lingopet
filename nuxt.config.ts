@@ -32,6 +32,8 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/x-icon', href: `${baseURL}favicon.ico` },
         { rel: 'apple-touch-icon', sizes: '180x180', href: `${baseURL}apple-touch-icon-180x180.png` },
+        // 手動掛 manifest（vite-pwa 在 ssr: false + generate 模式下不會自動注入）
+        { rel: 'manifest', href: `${baseURL}manifest.webmanifest` },
       ],
     },
   },
