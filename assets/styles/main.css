@@ -1,0 +1,60 @@
+/* LingoPet 全域樣式：國風 + 粉霧色調 */
+
+:root {
+  /* 主色：粉霧色系 */
+  --color-bg: #FFFBF5;          /* 米白底色 */
+  --color-bg-soft: #FCEFEF;     /* 淡粉色 */
+  --color-primary: #E8B4B8;     /* 主色 - 粉霧粉 */
+  --color-secondary: #B8C9A9;   /* 鼠尾草綠 */
+  --color-accent: #D4A574;      /* 暖駝色 */
+  --color-text: #4A3C3C;        /* 深棕主文字 */
+  --color-text-soft: #8B7878;   /* 淺棕次要文字 */
+  --color-gold: #D4AF37;        /* 國風金 */
+
+  /* 字型 */
+  --font-zh: "Noto Serif TC", "Klee One", "Noto Sans TC", system-ui, sans-serif;
+  --font-en: "Klee One", "Quicksand", system-ui, sans-serif;
+
+  /* 圓角 */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* 陰影 */
+  --shadow-soft: 0 4px 20px rgba(232, 180, 184, 0.15);
+  --shadow-card: 0 8px 32px rgba(180, 140, 140, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #__nuxt {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-zh);
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+/* 防止 iOS 點擊高亮 */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  font-family: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
