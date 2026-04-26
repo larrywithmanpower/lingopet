@@ -127,6 +127,9 @@ function closeLevelUp() {
         </template>
         <template v-else-if="phase === 'listening'">
           <p v-if="speech.isStarting.value" class="hint preparing">麥克風準備中...</p>
+          <p v-else-if="speech.retryAttempt.value > 0" class="hint retry-hint">
+            🎤 沒聽清楚，再大聲唸一次（{{ speech.retryAttempt.value + 1 }}/3）
+          </p>
           <p v-else class="hint listening">🎤 請開始唸</p>
         </template>
         <template v-else-if="phase === 'success'">
@@ -327,6 +330,12 @@ function closeLevelUp() {
 
 .hint.listening {
   color: var(--color-accent);
+  font-weight: 600;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.hint.retry-hint {
+  color: #f57c00;
   font-weight: 600;
   animation: pulse 1.2s ease-in-out infinite;
 }
