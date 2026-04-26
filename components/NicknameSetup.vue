@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // 第一次玩時建立玩家檔案：暱稱 + 頭像（可選）
 import { usePlayerStore } from '~/stores/player'
-import { pets } from '~/data/pets'
+import { mainPets } from '~/data/pets'
 
 const player = usePlayerStore()
 const visible = ref(false)
@@ -64,7 +64,7 @@ function pickAvatar(petId: string) {
             <p class="nick-desc">選一隻精靈當你的好朋友（之後可以換）</p>
             <div class="avatar-grid">
               <button
-                v-for="pet in pets"
+                v-for="pet in mainPets"
                 :key="pet.id"
                 class="avatar-card"
                 :class="{ selected: selectedAvatar === pet.id }"

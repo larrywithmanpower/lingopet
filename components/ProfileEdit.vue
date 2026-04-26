@@ -2,7 +2,7 @@
 // 編輯玩家檔案：改暱稱、換頭像、重新開始
 import { usePlayerStore } from '~/stores/player'
 import { useLearningStore } from '~/stores/learning'
-import { pets } from '~/data/pets'
+import { mainPets, bonusPets } from '~/data/pets'
 
 const player = usePlayerStore()
 const learning = useLearningStore()
@@ -19,6 +19,12 @@ const clearLearning = ref(false)
 const trimmedName = computed(() => inputName.value.trim())
 const canSave = computed(() => trimmedName.value.length > 0 && trimmedName.value.length <= 12)
 const isDirty = computed(() => trimmedName.value !== player.nickname || selectedAvatar.value !== player.avatarPetId)
+
+// 可選頭像：主精靈一律可選 + 已解鎖的支線精靈
+const availableAvatars = computed(() => [
+  ...mainPets,
+  ...bonusPets.filter(p => learning.getPetStage(p) > 0),
+])
 
 // 開啟時把當前值塞回表單
 watch(() => props.open, (v) => {
@@ -85,14 +91,14 @@ async function confirmReset() {
               <label class="field-label">頭像</label>
               <div class="avatar-grid">
                 <button
-                  v-for="pet in pets"
+                  v-for="pet in availableAvatars"
                   :key="pet.id"
                   class="avatar-card"
                   :class="{ selected: selectedAvatar === pet.id }"
                   :style="{ background: pet.bgGradient }"
                   @click="pickAvatar(pet.id)"
                 >
-                  <div class="avatar-emoji">{{ pet.emoji[1] }}</div>
+                  <div class="avatar-emoji">{{ pet.emoji[1] ?? pet.emoji[0] }}</div>
                   <div class="avatar-name">{{ pet.name }}</div>
                 </button>
               </div>
